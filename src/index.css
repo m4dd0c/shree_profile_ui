@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #f3f2ef;
+  --color-ink: #161514;
+  --color-muted: #625e59;
+  --color-line: #d8d4cd;
+  --color-brand: #a50f1d;
+  --color-brand-dark: #7d0a15;
+  --color-bronze: #a68a62;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body { @apply bg-paper text-ink font-sans antialiased; }
+  h1, h2, h3 { font-stretch: 118%; text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+@utility wrap { @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8; }
+@utility h-section { @apply text-3xl font-semibold leading-[1.05] tracking-tight sm:text-5xl; }
